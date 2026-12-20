@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // User number (AB000001, AB000002 ...). Ye number sirf ek-ek karke badh sakta hai.
+    match /meta/counter {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
+
+    // Har user ka apna hissa. Koi dusra user (ya bina login wala) ise padh ya badal nahi sakta.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['appNo', 'name', 'company', 'address', 'mobile', 'createdAt'])
+        && request.resource.data.appNo is number;
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['appNo', 'name', 'company', 'address', 'mobile', 'createdAt'])
+        && request.resource.data.appNo == resource.data.appNo
+        && request.resource.data.mobile == resource.data.mobile
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      match /trips/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && request.resource.data.keys().size() <= 60;
+      }
+      match /lorry_trips/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && request.resource.data.keys().size() <= 60;
+      }
+      match /devices/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && request.resource.data.keys().size() <= 10;
+      }
+    }
+
+    // Baaki sab band.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,137 @@
+CHALLAN REGISTER - APP + BACKEND (FIREBASE) SETUP
+==================================================
+
+Ye zip me kya hai
+-----------------
+index.html               - poora app
+firebase-config.js       - yahan aapko apni Firebase keys paste karni hain (Step 5)
+firestore.rules          - data ki suraksha ke rules (Step 4)
+manifest.webmanifest, sw.js, icon-*.png - app ko phone par "install" hone layak banate hain
+SETUP-HINGLISH.txt       - ye file
+
+Kharcha: Firebase ka free plan (Spark) aur GitHub Pages dono free hain. Card ki zarurat nahi.
+Sab kuch phone ke browser se ho sakta hai. Mushkil lage to Chrome menu me "Desktop site" chalu kar lein.
+
+Ek baat pehle: ye app abhi sirf nakli (simulated) Firebase ke sath test hua hai. Asli Firebase par
+pehli baar chalane par ho sakta hai ek-do chhoti dikkat aaye. Neeche "Dikkat aaye to" section dekhein.
+
+
+STEP 1 - Firebase project banayein
+----------------------------------
+1. Phone/Chrome me console.firebase.google.com kholein, apne Google account se login karein.
+2. "Create a project" / "Add project" dabayein. Naam: challan-register (kuch bhi). Google Analytics band (off) rakhein.
+3. Project ban jaye to usme jayein.
+
+STEP 2 - Login chalu karein
+---------------------------
+1. Left menu / Build > Authentication > "Get started".
+2. "Sign-in method" me "Email/Password" chunein, sirf pehla switch "Enable" karein (Email link wala nahi), Save.
+   (App mobile number ko andar email ki tarah save karta hai. Kisi ko email nahi jaati.)
+3. Optional: Authentication > Settings > Password policy me minimum length 8 kar dein.
+
+STEP 3 - Database banayein
+--------------------------
+1. Build > Firestore Database > "Create database".
+2. Location: asia-south1 (Mumbai). Ye baad me badal nahi sakti.
+3. Mode: "Production mode" chunein. Next/Create.
+
+STEP 4 - Suraksha ke rules lagayein (bahut zaruri)
+--------------------------------------------------
+1. Firestore Database > "Rules" tab.
+2. Wahan jo likha hai sab hata dein.
+3. Is zip ki firestore.rules file kholkar poora text copy karein aur wahan paste karein.
+4. "Publish" dabayein.
+   Ye rules har user ko sirf apna data dikhate hain. Inke bina data khula reh jayega.
+
+STEP 5 - Keys copy karein
+-------------------------
+1. Project settings (upar gear icon) > General > neeche "Your apps" > Web icon  </>
+2. App nickname likhein (jaise challan-web). "Firebase Hosting" ka tick NA lagayein. "Register app".
+3. Jo "firebaseConfig" dikhe (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId)
+   unhe firebase-config.js me YOUR_... ki jagah paste karna hai (Step 6 me, GitHub par edit karke).
+   Ye keys chhupane ki cheez nahi hain. Data ki suraksha Step 4 ke rules se hoti hai.
+
+STEP 6 - App ko internet par rakhein (GitHub Pages)
+---------------------------------------------------
+1. github.com par free account banayein (agar nahi hai). Username yaad rakhein, maan lijiye: ramesh.
+2. New repository banayein. Naam bilkul ye rakhein:   ramesh.github.io   (apna-username.github.io)
+   Public chunein. "Add a README" ka tick laga dein. Create.
+3. Zip ko phone me Files app se "Extract" karein.
+4. Repository me "Add file" > "Upload files" > extract hui files chunein
+   (index.html, firebase-config.js, manifest.webmanifest, sw.js, teeno icon-*.png, firestore.rules).
+   Neeche "Commit changes".
+5. Ab repository me firebase-config.js kholein > pencil (edit) icon > Step 5 ki values paste karein > Commit.
+6. Ek aur file banayein: "Add file" > "Create new file" > naam  .nojekyll  (aage dot hai)  > Commit.
+   (Agar khali file par aitraaz kare to andar ek akshar likh dein.)
+7. Repository Settings > Pages > Source: "Deploy from a branch" > Branch: main, folder: / (root) > Save.
+8. 1-2 minute baad app yahan khulega:   https://ramesh.github.io/
+
+   Dhyan: GitHub par repository public hoti hai, isliye yahan apna kaam ka data (jaise purani backup file) kabhi upload na karein.
+
+STEP 7 - Firebase ko batayein ki ye website theek hai
+-----------------------------------------------------
+Firebase > Authentication > Settings > Authorized domains > "Add domain" > ramesh.github.io (apna) > Add.
+
+STEP 8 - Pehli baar chalayein aur purana data laayein
+-----------------------------------------------------
+1. Phone ke Chrome me https://ramesh.github.io/ kholein.
+2. "Naya account" par apna naam, company, address, mobile aur password daalkar account banayein.
+   Pehle account ko AB000001 milega.
+3. Upar AB000001 wale button par dabayein > "Backup file se data laayein" > HRC-purana-data.json chunein.
+   (Ye alag file hai jo maine bheji hai. Isme claude.ai wale app ki aapki 15 party aur 1 lorry entry hain,
+   aaj ki tareekh tak ki.) Jo entry pehle se hoti hai wo dobara nahi judti.
+4. Check karein ki party/lorry register, profit aur PDF sab aa rahe hain.
+5. Test ke liye ek dusra account banakar dekhein ki wo pehle account ka data NAHI dekh pa raha.
+   Agar dikhe to turant Step 4 ke rules dobara check karein.
+
+STEP 9 - Phone me app ki tarah install karein (sabse aasaan)
+------------------------------------------------------------
+Chrome me site kholein > teen dot menu > "Install app" (ya "Add to Home screen").
+Home screen par icon aa jayega, aur app bina address bar ke poori screen me khulega.
+Ye bhi ek asli app jaisa hi chalta hai.
+
+STEP 10 - APK banayein (agar APK file chahiye)
+----------------------------------------------
+APK sirf tab zaruri hai jab aapko file bhejni ho ya Play Store par daalna ho. Step 9 se kaam ho jata hai.
+1. pwabuilder.com kholein > apna link https://ramesh.github.io/ daalein > "Start".
+2. Jab report aaye to "Package for stores" > "Android".
+3. App name, Package ID jo suggest kare wahi rehne dein. "Signing key" me "New" chunein.
+4. "Generate"/"Download". Ek zip download hogi.
+5. IMPORTANT: us zip ki signing key wali file (keystore) aur uska password kahin surakshit rakhein.
+   Ye kho gayi to app ko baad me update nahi kar paenge.
+6. Zip Extract karein. Usme .apk file hogi. Use phone me kholkar install karein
+   (phone "Unknown sources / Is source se install" ki permission maangega).
+7. Agar APK me upar address bar dikhe: zip me assetlinks.json hogi. Uska poora text copy karein.
+   GitHub repository me "Create new file" par naam likhein:   .well-known/assetlinks.json
+   (slash likhte hi folder ban jata hai). Text paste karke Commit karein. Kuch der baad APK me bar hat jayega.
+
+
+Baad me app me badlaav
+----------------------
+Nayi index.html GitHub par upload karne ke baad, sw.js me VERSION = "hrc-v1" ko "hrc-v2" kar dein
+taaki purane phones naya version utha lein.
+
+
+Kya karta hai aur kya nahi (seedhi baat)
+----------------------------------------
+- Data Google ke Firestore server par rehta hai, har user ka alag. Password Firebase sambhalta hai
+  (aapke app ya database me kabhi password nahi rakha jata). Galat password baar-baar daalne par Firebase khud rok deta hai.
+- Internet chahiye. Bina internet ke app data nahi dikhayega.
+- 5 device ki seema app ke andar lagi hai. Koi technical roop se bahut chalak aadmi apne hi account me ise bypass kar sakta hai.
+  Doosre ka data phir bhi nahi dekh sakta (wo rules se band hai).
+- Password bhool jane par abhi koi "Forgot password" nahi hai. Kyunki mobile number email ki tarah store hai.
+  Isliye Account > "Backup download karein" se kabhi kabhi backup le lein.
+  Bhool jane par: Firebase > Authentication > Users me us user ko delete karein, phir wahi mobile se naya account banakar backup file se data laayein.
+  (Aage chahein to main asli email se password reset wala hissa jod sakta hu.)
+- Firebase ke SDK scripts Google ke server se aate hain (gstatic.com).
+- Firebase free plan ki seema (roz 50,000 padhna / 20,000 likhna) ek transport register ke liye bahut hai.
+
+
+Dikkat aaye to
+--------------
+"Setup baaki hai"                          -> firebase-config.js me keys paste nahi hui (Step 5/6).
+"Firebase load nahi ho paaya"              -> internet check karein ya page dobara kholein.
+"Firebase me Email/Password login chalu nahi hai" -> Step 2.
+"Is kaam ki permission nahi mili"          -> Step 4 ke rules dobara paste karke Publish karein. Phir app band karke kholein.
+"Kuch gadbad ho gayi" (signup par)         -> Firestore database ban chuka hai ya nahi (Step 3) aur rules publish hue ya nahi (Step 4).
+Naya version nahi dikh raha                -> Chrome me site ke settings se "Clear & reset" ya sw.js ka VERSION badlein.
