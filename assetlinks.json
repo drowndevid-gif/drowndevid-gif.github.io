@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.drowndevid_gif.twa",
+        "sha256_cert_fingerprints": ["9A:A9:BF:65:EF:DC:D8:31:5F:3E:13:A2:A6:27:F8:F9:B6:AC:B4:C1:65:35:66:95:DE:69:0F:9B:3F:CC:A1:91"]
+      }
+    }]
